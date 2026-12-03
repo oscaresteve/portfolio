@@ -41,6 +41,9 @@ export type ProjectSlug = keyof UI["projects"]["items"];
 export type Project = {
   slug: ProjectSlug;
   liveUrl?: string;
+  /** Que hay al otro lado de `liveUrl`, porque no todo despliegue es una demo:
+   *  "site" es la web real de un cliente en produccion. Por defecto, "demo". */
+  liveKind?: "demo" | "site";
   /** Marca el hueco del enlace a la demo mientras el despliegue esta en curso.
    *  Con `liveUrl` puesto no pinta nada: el enlace ya manda. */
   livePending?: boolean;
@@ -58,7 +61,7 @@ export type Project = {
 export const PROJECTS: Project[] = [
   {
     slug: "taskflow",
-    livePending: true,
+    liveUrl: "https://taskflow.oscaresteve.dev",
     repoUrl: "https://github.com/oscaresteve/taskflow-frontend",
     apiRepoUrl: "https://github.com/oscaresteve/taskflow-backend",
     image: taskflowKanban,
@@ -95,6 +98,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "gruas-y-transportes-ryp",
     liveUrl: "https://gruasytransportesryp.es",
+    liveKind: "site",
     image: rypInicio,
     tags: [TAGS.WORDPRESS],
     shots: [rypSobreNosotros, rypComoTrabajamos, rypContacto],

@@ -40,7 +40,8 @@
   "projects": {
     "featured": "Lo último que he construido: TaskFlow, un gestor de proyectos en equipo con su propia API.",
     "goToProject": "Ver proyecto",
-    "live": "Ver proyecto",
+    "liveDemo": "Demo",
+    "liveSite": "Web",
     "livePending": "Demo en preparación",
     "repo": "Código",
     "repoWeb": "Código del cliente",

@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { slug, liveUrl, livePending, repoUrl, apiRepoUrl, image, tags, shots = [] } = project;
+const { slug, liveUrl, liveKind = "demo", livePending, repoUrl, apiRepoUrl, image, tags, shots = [] } = project;
 
 // Circular: del ultimo se vuelve al primero, nunca hay final muerto.
 const current = PROJECTS.findIndex((candidate) => candidate.slug === slug);
@@ -26,7 +26,8 @@ const {
   stack: stackLabel,
   shots: shotsTitle,
   zoom,
-  live,
+  liveDemo,
+  liveSite,
   livePending: livePendingLabel,
   repo,
   repoWeb,
@@ -91,7 +92,7 @@ const linkStyle =
               <p class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                 {liveUrl ? (
                   <a class={linkStyle} href={liveUrl} target="_blank" rel="noopener">
-                    {live}
+                    {liveKind === "site" ? liveSite : liveDemo}
                   </a>
                 ) : (
                   livePending && <span class="text-muted-foreground">{livePendingLabel}</span>
