@@ -40,8 +40,9 @@
   "projects": {
     "featured": "The latest thing I've built: TaskFlow, a team project manager with an API of its own.",
     "goToProject": "View project",
-    "live": "View project",
-    "livePending": "Live demo in progress",
+    "liveDemo": "Demo",
+    "liveSite": "Website",
+    "livePending": "Demo in progress",
     "repo": "Source",
     "repoWeb": "Client source",
     "repoApi": "API source",
